@@ -45,7 +45,6 @@ coverage.dat
 .\#*
 
 # Repository-specific output
-/site/
 /.serena/cache/
 /.omo/
 /scripts/cl-markdown-kit-coverage/

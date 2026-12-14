@@ -1,0 +1,12 @@
+#+TITLE: cl-markdown-kit
+#+DESCRIPTION: CommonMark and GFM parser for Common Lisp with AST, writers, queries, and source-preserving edits
+#+SITE_URL: https://nerima-lisp.github.io/cl-markdown-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-markdown-kit
+
+- [[file:src/index.org][Home]]
+- Reference
+  - [[file:src/reference/nodes.org][AST and source]]
+  - [[file:src/reference/query.org][Query API]]
+  - [[file:src/reference/edit.org][Edit API]]
+  - [[file:src/reference/markdown-writer.org][Markdown writer]]
+  - [[file:src/reference/yaml.org][YAML front matter]]

@@ -227,7 +227,7 @@
                       (span (cl-markdown-kit:node-span node))
                       (range (positions-test-range span source))
                       (children (cl-markdown-kit:node-children node)))
-                 ;; architecture.md: parsed nodes require spans; public constructors may omit them.
+                 ;; docs/design/architecture.org: parsed nodes require spans; public constructors may omit them.
                  (unless span (record kind path :missing-span nil nil))
                  (when span
                    (unless (string= (cl-parser-kit:span-source span) source)

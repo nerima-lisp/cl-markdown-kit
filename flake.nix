@@ -4,9 +4,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.6.1";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
       inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     cl-weave = {
       url = "github:nerima-lisp/cl-weave/v1.4.0";
@@ -61,7 +66,6 @@
     cl-yaml-kit = {
       url = "github:nerima-lisp/cl-yaml-kit/v0.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.cl-weave.follows = "cl-weave";
       inputs.cl-codec-kit.follows = "cl-codec-kit";
       inputs.cl-json-kit.follows = "cl-json-kit";
@@ -270,6 +274,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-parser-kit,
       cl-codec-kit,
@@ -318,6 +323,7 @@
         platforms = [ "x86_64-linux" ];
       };
       docs.root = ./docs;
+      docs.orgsite = orgsite;
       treefmt.evalModule = treefmt-nix.lib.evalModule;
       extraOutputs = ctx: {
         checks.coverage = ctx.cl.mkCoverageReport {
@@ -375,14 +381,6 @@
         };
       };
       overrideOutputs = ctx: {
-        packages.docs = ctx.generated.packages.docs.overrideAttrs (old: {
-          buildPhase = ''
-            runHook preBuild
-            ${ctx.pkgs.coreutils}/bin/timeout --kill-after=30s 90s \
-              mkdocs build --strict --config-file mkdocs.yml --site-dir "$out"
-            runHook postBuild
-          '';
-        });
         checks.docs = ctx.generated.checks.docs.overrideAttrs (old: {
           buildCommand = ''
             ${ctx.pkgs.coreutils}/bin/timeout --kill-after=30s 15s \
