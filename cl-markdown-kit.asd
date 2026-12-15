@@ -4,18 +4,14 @@
 (unless (member :sbcl *features*)
   (error "cl-markdown-kit v0.2.0 supports SBCL only"))
 
-(defmacro define-cl-markdown-kit-system (name &body options)
-  `(asdf:defsystem ,name
-     :author "takeokunn"
-     :maintainer "takeokunn"
-     :license "MIT"
-     :version "0.2.0"
-     :homepage "https://github.com/nerima-lisp/cl-markdown-kit"
-     :bug-tracker "https://github.com/nerima-lisp/cl-markdown-kit/issues"
-     :source-control (:git "https://github.com/nerima-lisp/cl-markdown-kit.git")
-     ,@options))
-
-(define-cl-markdown-kit-system "cl-markdown-kit"
+(asdf:defsystem "cl-markdown-kit"
+  :author "takeokunn"
+  :maintainer "takeokunn"
+  :license "MIT"
+  :version "0.2.0"
+  :homepage "https://github.com/nerima-lisp/cl-markdown-kit"
+  :bug-tracker "https://github.com/nerima-lisp/cl-markdown-kit/issues"
+  :source-control (:git "https://github.com/nerima-lisp/cl-markdown-kit.git")
   :description "CommonMark and GFM parser for Common Lisp"
   :depends-on ("cl-parser-kit" ; Public spans use cl-parser-kit:span.
                "cl-codec-kit") ; Octet input decoding uses cl-codec-kit.
@@ -67,7 +63,14 @@
                (:file "edit"))
   :in-order-to ((test-op (test-op "cl-markdown-kit/test"))))
 
-(define-cl-markdown-kit-system "cl-markdown-kit/yaml"
+(asdf:defsystem "cl-markdown-kit/yaml"
+  :author "takeokunn"
+  :maintainer "takeokunn"
+  :license "MIT"
+  :version "0.2.0"
+  :homepage "https://github.com/nerima-lisp/cl-markdown-kit"
+  :bug-tracker "https://github.com/nerima-lisp/cl-markdown-kit/issues"
+  :source-control (:git "https://github.com/nerima-lisp/cl-markdown-kit.git")
   :description "YAML front matter support for cl-markdown-kit"
   :depends-on ("cl-markdown-kit" ; Front matter nodes and source spans.
                "cl-yaml-kit") ; YAML parsing and value construction.
@@ -77,7 +80,14 @@
                (:file "front-matter"))
   :in-order-to ((test-op (test-op "cl-markdown-kit/yaml/test"))))
 
-(define-cl-markdown-kit-system "cl-markdown-kit/yaml/test"
+(asdf:defsystem "cl-markdown-kit/yaml/test"
+  :author "takeokunn"
+  :maintainer "takeokunn"
+  :license "MIT"
+  :version "0.2.0"
+  :homepage "https://github.com/nerima-lisp/cl-markdown-kit"
+  :bug-tracker "https://github.com/nerima-lisp/cl-markdown-kit/issues"
+  :source-control (:git "https://github.com/nerima-lisp/cl-markdown-kit.git")
   :description "Tests for cl-markdown-kit YAML front matter support"
   :depends-on ("cl-markdown-kit/yaml" ; Exercise the optional YAML parser.
                "cl-weave") ; Run the test suite.
@@ -89,7 +99,14 @@
              (unless (uiop:symbol-call :cl-markdown-kit/yaml/test :run-tests)
                (error "cl-markdown-kit YAML test suite failed"))))
 
-(define-cl-markdown-kit-system "cl-markdown-kit/test"
+(asdf:defsystem "cl-markdown-kit/test"
+  :author "takeokunn"
+  :maintainer "takeokunn"
+  :license "MIT"
+  :version "0.2.0"
+  :homepage "https://github.com/nerima-lisp/cl-markdown-kit"
+  :bug-tracker "https://github.com/nerima-lisp/cl-markdown-kit/issues"
+  :source-control (:git "https://github.com/nerima-lisp/cl-markdown-kit.git")
   :description "Tests for cl-markdown-kit"
   :depends-on ("cl-markdown-kit" "cl-weave")
   :pathname "t"

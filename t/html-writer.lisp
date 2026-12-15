@@ -4,13 +4,22 @@
     (expect (cl-markdown-kit::%hw-verify-node-dispatches)
             :to-equal t)))
 
-(defmacro html-writer-it (name &body body)
-  `(cl-weave:it ,name
-     (let ((cl-weave:*snapshot-directory*
-            (asdf:system-relative-pathname
-             "cl-markdown-kit"
-             "t/snapshots/")))
-       ,@body)))
+(progn
+  (defun call-with-html-snapshots (thunk)
+    (let ((directory (loop for name = (format nil "cl-markdown-snapshots-~36R-~36R/" (get-universal-time) (random (expt 36 8)))
+                           for candidate = (merge-pathnames name (uiop:temporary-directory))
+                           unless (probe-file candidate) return candidate)))
+      (ensure-directories-exist (merge-pathnames "snapshots.sexp" directory))
+      (unwind-protect
+           (progn
+             (uiop:copy-file (asdf:system-relative-pathname "cl-markdown-kit" "t/snapshots/snapshots.sexp")
+                             (merge-pathnames "snapshots.sexp" directory))
+             (let ((cl-weave:*snapshot-directory* directory))
+               (funcall thunk)))
+        (uiop:delete-directory-tree directory :validate t :if-does-not-exist :ignore))))
+  (defmacro html-writer-it (name &body body)
+    `(cl-weave:it ,name
+       (call-with-html-snapshots (lambda () ,@body)))))
 
 (defun html-writer-test-document (&rest children)
   (cl-markdown-kit:make-document :children children))

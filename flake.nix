@@ -14,7 +14,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-nix-forge.inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.paredit-cli.inputs.treefmt-nix.follows = "treefmt-nix";
@@ -57,14 +57,14 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.4.0";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-nix-forge.follows = "cl-weave/cl-nix-forge";
       inputs.cl-codec-kit.follows = "cl-codec-kit";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
     cl-yaml-kit = {
-      url = "github:nerima-lisp/cl-yaml-kit/v0.2.1";
+      url = "github:nerima-lisp/cl-yaml-kit/v0.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-weave.follows = "cl-weave";
       inputs.cl-codec-kit.follows = "cl-codec-kit";
@@ -291,7 +291,10 @@
     cl-nix-forge.lib.x86_64-linux.mkPackageFlake {
       inherit self nixpkgs;
       pname = "cl-markdown-kit";
-      systems = [ "x86_64-linux" ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
       asd = ./cl-markdown-kit.asd;
       root = ./.;
       lispDependencies = ctx: [
@@ -320,7 +323,10 @@
         description = "CommonMark and GitHub Flavored Markdown parser for Common Lisp";
         homepage = "https://github.com/nerima-lisp/cl-markdown-kit";
         license = nixpkgs.lib.licenses.mit;
-        platforms = [ "x86_64-linux" ];
+        platforms = [
+          "x86_64-linux"
+          "aarch64-darwin"
+        ];
       };
       docs.root = ./docs;
       docs.orgsite = orgsite;

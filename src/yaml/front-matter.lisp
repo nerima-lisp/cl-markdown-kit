@@ -49,24 +49,12 @@
                      text-length))
         finally (return t)))
 
-(defun %yaml-error-without-mark-p (condition)
-  (if (typep condition 'yaml-kit:yaml-parse-error)
-      (let ((line (yaml-kit:yaml-parse-error-line condition))
-            (column (yaml-kit:yaml-parse-error-column condition)))
-        (or (not (and (integerp line) (integerp column)))
-            (and (= line 1) (= column 1)
-                 (zerop (yaml-kit:yaml-parse-error-offset condition)))))
-      (null (yaml-kit:yaml-compose-error-mark condition))))
-
 (defun %yaml-error-line-column (condition)
-  (if (typep condition 'yaml-kit:yaml-parse-error)
-      (unless (%yaml-error-without-mark-p condition)
-        (values (yaml-kit:yaml-parse-error-line condition)
-                (yaml-kit:yaml-parse-error-column condition)))
-      (unless (%yaml-error-without-mark-p condition)
-        (let ((mark (yaml-kit:yaml-compose-error-mark condition)))
-          (values (yaml-kit:mark-line mark)
-                  (yaml-kit:mark-column mark))))))
+  (let ((span (cl-parser-kit:diagnostic-span
+               (yaml-kit:yaml-kit-error-diagnostic condition))))
+    (when span
+      (values (1- (cl-parser-kit:span-start-line span))
+              (1- (cl-parser-kit:span-start-column span))))))
 
 (defun %markdown-yaml-error-location (front-matter condition)
   (let ((span (cl-markdown-kit:node-span front-matter)))

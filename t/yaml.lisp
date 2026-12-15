@@ -80,8 +80,7 @@
               :to-be-truthy)
       (expect (cl-markdown-kit/yaml:markdown-yaml-error-line caught)
               :to-equal 2)
-      (expect (yaml-kit:yaml-parse-error-line
-               (cl-markdown-kit/yaml:markdown-yaml-error-yaml-condition caught))
+      (expect (1- (cl-parser-kit:span-start-line (cl-parser-kit:diagnostic-span (yaml-kit:yaml-kit-error-diagnostic (cl-markdown-kit/yaml:markdown-yaml-error-yaml-condition caught)))))
               :to-equal 0)))
 
   (it "converts YAML scanner positions to Markdown source positions"
@@ -101,8 +100,8 @@
               :to-be-truthy)
       (let ((yaml-condition
               (cl-markdown-kit/yaml:markdown-yaml-error-yaml-condition caught)))
-        (expect (yaml-kit:yaml-parse-error-line yaml-condition) :to-equal 1)
-        (expect (yaml-kit:yaml-parse-error-column yaml-condition) :to-equal 5))))
+        (expect (1- (cl-parser-kit:span-start-line (cl-parser-kit:diagnostic-span (yaml-kit:yaml-kit-error-diagnostic yaml-condition)))) :to-equal 1)
+        (expect (1- (cl-parser-kit:span-start-column (cl-parser-kit:diagnostic-span (yaml-kit:yaml-kit-error-diagnostic yaml-condition)))) :to-equal 5))))
 
   (it "maps parser errors without marks to the first content character"
     (let* ((document
@@ -110,18 +109,15 @@
               (format nil "---~%title: Example~%---~%")))
            (front-matter (first (cl-markdown-kit:document-children document)))
            (yaml-condition
-             (make-condition 'yaml-kit:yaml-parse-error
-                             :line 1 :column 1 :offset 0)))
+             (make-condition 'yaml-kit:yaml-parse-error)))
       (multiple-value-bind (line column)
           (cl-markdown-kit/yaml::%markdown-yaml-error-location
            front-matter yaml-condition)
         (expect line :to-equal 2)
         (expect column :to-equal 1)))
-    (expect (cl-markdown-kit/yaml::%yaml-error-without-mark-p
-             (make-condition 'yaml-kit:yaml-parse-error))
+    (expect (null (cl-markdown-kit/yaml::%yaml-error-line-column (make-condition 'yaml-kit:yaml-parse-error)))
             :to-be-truthy)
-    (expect (cl-markdown-kit/yaml::%yaml-error-without-mark-p
-             (make-condition 'yaml-kit:yaml-compose-error))
+    (expect (null (cl-markdown-kit/yaml::%yaml-error-line-column (make-condition 'yaml-kit:yaml-compose-error)))
             :to-be-truthy))
 
   (it "leaves Markdown positions nil for front-matter nodes without spans"
