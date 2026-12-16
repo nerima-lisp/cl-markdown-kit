@@ -69,6 +69,7 @@
       inputs.cl-weave.follows = "cl-weave";
       inputs.cl-codec-kit.follows = "cl-codec-kit";
       inputs.cl-json-kit.follows = "cl-json-kit";
+      inputs.cl-parser-kit.follows = "cl-parser-kit";
       inputs.cl-regex-kit.inputs.cl-codec-kit.follows = "cl-codec-kit";
       inputs.cl-regex-kit.inputs.cl-cli.inputs.cl-codec-kit.follows = "cl-codec-kit";
       inputs.cl-regex-kit.inputs.cl-parser-kit.follows = "cl-parser-kit";
